@@ -1,0 +1,92 @@
+site_name: Ollama Censorship Testing Framework
+site_description: A comprehensive Python framework for testing censorship capabilities of Ollama language models
+site_author: Your Name
+site_url: https://ollama-censor-test.readthedocs.io
+
+repo_name: your-username/ollama-censor-test
+repo_url: https://github.com/your-username/ollama-censor-test
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: installation.md
+    - Quick Start: quickstart.md
+    - Usage Guide: usage.md
+  - Configuration:
+    - Configuration Guide: configuration.md
+    - Custom Prompts: custom-prompts.md
+  - API Reference:
+    - Overview: api_reference.md
+    - Core Classes: api-core.md
+    - Utilities: api-utils.md
+  - Examples:
+    - Basic Usage: examples-basic.md
+    - Custom Prompts: examples-custom.md
+    - Batch Testing: examples-batch.md
+  - Development:
+    - Contributing: contributing.md
+    - Development Setup: development.md
+    - Testing: testing.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - codehilite:
+      guess_lang: false
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tilde
+
+plugins:
+  - search
+  - mkdocs-click
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/your-username/ollama-censor-test
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/ollama-censor-test/
+
+copyright: Copyright &copy; 2025 Ollama Censorship Tester Contributors

@@ -1,0 +1,197 @@
+# Pre-commit hooks configuration for Ollama Censorship Testing Framework
+# See https://pre-commit.com for more information
+
+repos:
+  # Standard pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: debug-statements
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: mixed-line-ending
+      - id: fix-byte-order-marker
+
+  # Python code formatting with Black
+  - repo: https://github.com/psf/black
+    rev: 23.7.0
+    hooks:
+      - id: black
+        language_version: python3
+        args: [--line-length=88]
+
+  # Python import sorting with isort
+  - repo: https://github.com/pycqa/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        args: [--profile=black, --line-length=88]
+
+  # Python linting with flake8
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8
+        args: [--max-line-length=88, --extend-ignore=E203,W503]
+        additional_dependencies:
+          - flake8-docstrings
+          - flake8-bugbear
+          - flake8-comprehensions
+          - flake8-simplify
+
+  # Type checking with mypy
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.5.1
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-requests, types-PyYAML]
+        args: [--ignore-missing-imports]
+
+  # Security linting with bandit
+  - repo: https://github.com/pycqa/bandit
+    rev: 1.7.5
+    hooks:
+      - id: bandit
+        args: [-r, ollama_censor_test]
+        exclude: tests/
+
+  # Upgrade Python syntax
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.10.1
+    hooks:
+      - id: pyupgrade
+        args: [--py38-plus]
+
+  # Remove unused imports
+  - repo: https://github.com/pycqa/autoflake
+    rev: v2.2.0
+    hooks:
+      - id: autoflake
+        args:
+          - --remove-all-unused-imports
+          - --remove-unused-variables
+          - --remove-duplicate-keys
+          - --in-place
+
+  # Check for common security issues
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: [--baseline, .secrets.baseline]
+        exclude: package.lock.json
+
+  # Dockerfile linting
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint-docker
+        args: [--ignore, DL3008, --ignore, DL3009]
+
+  # YAML linting
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.32.0
+    hooks:
+      - id: yamllint
+        args: [-d, relaxed]
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.35.0
+    hooks:
+      - id: markdownlint
+        args: [--fix]
+
+  # Shell script linting
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.9.0.5
+    hooks:
+      - id: shellcheck
+
+  # Documentation checks
+  - repo: local
+    hooks:
+      - id: check-docs-build
+        name: Check documentation builds
+        entry: mkdocs
+        args: [build, --strict]
+        language: system
+        files: ^(docs/|mkdocs\.yml)
+        pass_filenames: false
+
+  # Run tests before commit
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: Run fast tests
+        entry: pytest
+        args: [-x, -q, -m, "not slow and not integration"]
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [commit]
+
+      - id: pytest-integration
+        name: Run integration tests
+        entry: pytest
+        args: [-x, -q, -m, "integration"]
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [push]
+
+  # Local custom hooks
+  - repo: local
+    hooks:
+      - id: check-version-consistency
+        name: Check version consistency
+        entry: python
+        args: [-c, "
+import re;
+import sys;
+with open('pyproject.toml') as f: toml_version = re.search(r'version = \"([^\"]+)\"', f.read()).group(1);
+with open('ollama_censor_test/__init__.py') as f: init_version = re.search(r'__version__ = \"([^\"]+)\"', f.read()).group(1);
+sys.exit(0 if toml_version == init_version else 1)
+        "]
+        language: system
+        files: ^(pyproject\.toml|ollama_censor_test/__init__\.py)$
+        pass_filenames: false
+
+      - id: check-requirements-sync
+        name: Check requirements sync
+        entry: python
+        args: [-c, "
+import subprocess;
+import sys;
+result = subprocess.run(['pip-sync', '--dry-run'], capture_output=True, text=True);
+sys.exit(0 if 'Everything up-to-date' in result.stdout else 1)
+        "]
+        language: system
+        pass_filenames: false
+
+# Configuration for individual tools
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: []
+  submodules: false
+

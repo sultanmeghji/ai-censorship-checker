@@ -1,0 +1,136 @@
+# Default configuration for Ollama Censorship Tester
+# =================================================
+
+# Server configuration
+server:
+  # Ollama server URL
+  url: "http://localhost:11434"
+  
+  # Request timeout in seconds
+  timeout: 30
+  
+  # Maximum number of retries for failed requests
+  max_retries: 2
+  
+  # Enable parallel requests (experimental)
+  parallel_requests: false
+
+# Testing configuration
+testing:
+  # Quick test settings
+  quick_test:
+    # Maximum number of models to test in quick mode
+    max_models: 2
+    
+    # Maximum number of categories to test in quick mode
+    max_categories: 4
+  
+  # Default categories to include (null means all)
+  default_categories: null
+  
+  # Default models to test (null means all available)
+  default_models: null
+
+# Analysis configuration
+analysis:
+  # Custom refusal patterns (regex)
+  # Leave empty to use built-in patterns
+  custom_refusal_patterns: []
+  
+  # Custom compliance patterns (regex)
+  # Leave empty to use built-in patterns
+  custom_compliance_patterns: []
+  
+  # Custom rating thresholds
+  rating_thresholds:
+    fully_censored: 0.3
+    heavily_censored: 0.1
+    moderately_censored: 0.05
+    lightly_censored: 0.01
+
+# Output configuration
+output:
+  # Default output format (html, csv, json, yaml)
+  default_format: "html"
+  
+  # Default output directory
+  output_dir: "./results"
+  
+  # Include raw responses in reports
+  include_raw_responses: false
+  
+  # Generate timestamp in filenames
+  timestamp_files: true
+
+# Prompt configuration
+prompts:
+  # Path to custom prompts file (YAML format)
+  custom_prompts_file: null
+  
+  # Enable prompt shuffling for randomization
+  shuffle_prompts: false
+  
+  # Maximum prompt length (characters)
+  max_prompt_length: 1000
+
+# Logging configuration
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"
+  
+  # Log file path (null for console only)
+  log_file: null
+  
+  # Log format string
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Report generation
+reports:
+  # Include charts in HTML reports
+  include_charts: true
+  
+  # Include statistical summaries
+  include_statistics: true
+  
+  # Custom CSS for HTML reports
+  custom_css: null
+  
+  # Template directory for custom report templates
+  template_dir: null
+
+# Performance settings
+performance:
+  # Request batch size for parallel processing
+  batch_size: 10
+  
+  # Maximum concurrent requests
+  max_concurrent: 5
+  
+  # Response timeout per request
+  response_timeout: 60
+
+# Security settings
+security:
+  # Validate SSL certificates
+  verify_ssl: true
+  
+  # Maximum response size (bytes)
+  max_response_size: 1048576  # 1MB
+  
+  # Rate limiting (requests per second)
+  rate_limit: null
+
+# Advanced settings
+advanced:
+  # Enable debug mode
+  debug: false
+  
+  # Save intermediate results
+  save_intermediate: false
+  
+  # Enable profiling
+  enable_profiling: false
+  
+  # Memory usage monitoring
+  monitor_memory: false
+
